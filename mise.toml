@@ -1,6 +1,13 @@
+min_version = "2026.12.23"
+
 [tasks.test]
 description = "Test the plugin with mise"
 run = [
   "mise plugins link eza . --force",
   "mise x eza@latest -- eza --version",
 ]
+
+[upgrade_prs]
+extends = "git::https://github.com/jdx/workflows.git//upgrade-prs.toml"
+schedule = "friday"
+automerge = false
